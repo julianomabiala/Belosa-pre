@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070913">
+  <meta name="description" content="Prepara o teu acesso exclusivo à BELOSA.">
+  <title>BELOSA — Acesso exclusivo</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      --background: #070913;
+      --muted: #9295aa;
+      --purple: #8b5cf6;
+      --cyan: #22d3ee;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      color: #f7f7fc;
+      background-color: var(--background);
+      background-image:
+        radial-gradient(ellipse at 18% 22%, rgba(139, 92, 246, .16), transparent 42%),
+        radial-gradient(ellipse at 84% 78%, rgba(34, 211, 238, .12), transparent 40%),
+        linear-gradient(rgba(255,255,255,.027) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.027) 1px, transparent 1px);
+      background-size: auto, auto, 48px 48px, 48px 48px;
+      background-position: center, center, center, center;
+    }
+
+    .card {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 460px);
+      padding: clamp(32px, 8vw, 52px) clamp(24px, 7vw, 48px) 36px;
+      overflow: hidden;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(24, 26, 43, .84), rgba(12, 14, 27, .78));
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 24px;
+      box-shadow: 0 28px 90px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.045);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    .card::before {
+      position: absolute;
+      z-index: -1;
+      top: -110px;
+      left: 50%;
+      width: 250px;
+      height: 180px;
+      content: "";
+      background: rgba(139, 92, 246, .18);
+      filter: blur(75px);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .logo {
+      display: block;
+      width: auto;
+      max-width: 112px;
+      max-height: 64px;
+      margin: 0 auto 20px;
+      object-fit: contain;
+    }
+
+    .brand {
+      margin: 0;
+      font-size: clamp(2.4rem, 10vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: .16em;
+      padding-left: .16em;
+      color: transparent;
+      background: linear-gradient(105deg, #a78bfa 8%, var(--purple) 48%, var(--cyan) 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .tagline {
+      margin: 13px 0 0;
+      color: #a7a9bb;
+      font-size: .66rem;
+      font-weight: 600;
+      letter-spacing: .27em;
+      padding-left: .27em;
+    }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      margin: 30px auto 26px;
+      background: linear-gradient(90deg, transparent, rgba(167,139,250,.8), rgba(34,211,238,.8), transparent);
+    }
+
+    .status {
+      min-height: 1.6em;
+      margin: 0;
+      color: #e3e3ed;
+      font-size: clamp(.94rem, 4vw, 1.02rem);
+      font-weight: 500;
+      letter-spacing: -.015em;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      margin: 25px 0 9px;
+      color: var(--muted);
+      font-size: .7rem;
+      letter-spacing: .04em;
+    }
+
+    .progress-track {
+      height: 4px;
+      overflow: hidden;
+      background: rgba(255,255,255,.09);
+      border-radius: 999px;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--purple), #a78bfa 52%, var(--cyan));
+      border-radius: inherit;
+      box-shadow: 0 0 14px rgba(139,92,246,.38);
+      transition: width 40ms linear;
+    }
+
+    .access-link {
+      display: inline-flex;
+      min-height: 52px;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      margin-top: 27px;
+      padding: 14px 18px;
+      color: #080a15;
+      background: linear-gradient(105deg, #a78bfa, #8b5cf6 48%, #22d3ee);
+      border: 0;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(139,92,246,.22), inset 0 1px 0 rgba(255,255,255,.28);
+      font: inherit;
+      font-size: .91rem;
+      font-weight: 750;
+      text-decoration: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(9px);
+      transition: opacity .45s ease, transform .45s ease, visibility .45s, box-shadow .2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .access-link.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .access-link:hover { box-shadow: 0 12px 34px rgba(139,92,246,.36), inset 0 1px 0 rgba(255,255,255,.3); }
+    .access-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    .access-link:active { transform: translateY(1px); }
+
+    .footer-note {
+      margin: 22px 0 0;
+      color: #72758a;
+      font-size: .69rem;
+      letter-spacing: .025em;
+    }
+
+    @media (max-width: 380px) {
+      body { padding-right: 15px; padding-left: 15px; }
+      .card { border-radius: 20px; }
+      .tagline { font-size: .6rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+      .access-link { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="brand-title">
+    <img class="logo" src="logo.png" alt="Logótipo BELOSA" onerror="this.hidden=true">
+    <header>
+      <h1 class="brand" id="brand-title">BELOSA</h1>
+      <p class="tagline">INVISTA · ESCALE · CRESÇA</p>
+    </header>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section aria-live="polite" aria-atomic="true">
+      <p class="status" id="status">A preparar o teu acesso exclusivo...</p>
+      <div class="progress-meta">
+        <span id="progress-label">A preparar acesso</span>
+        <span id="progress-value">0%</span>
+      </div>
+      <div class="progress-track" id="progress-track" role="progressbar" aria-label="Carregamento do acesso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </section>
+
+    <a class="access-link" id="access-link" href="https://belosa.lovable.app">Acessar Página Oficial da Belosa</a>
+    <p class="footer-note">O teu próximo passo começa aqui.</p>
+  </main>
+
+  <script>
+    (() => {
+      const duration = 2500;
+      const startedAt = performance.now();
+      const progressBar = document.getElementById("progress-bar");
+      const progressValue = document.getElementById("progress-value");
+      const progressTrack = document.getElementById("progress-track");
+      const status = document.getElementById("status");
+      const progressLabel = document.getElementById("progress-label");
+      const accessLink = document.getElementById("access-link");
+
+      function updateProgress(now) {
+        const progress = Math.min((now - startedAt) / duration, 1);
+        const percent = Math.floor(progress * 100);
+        progressBar.style.width = `${progress * 100}%`;
+        progressValue.textContent = `${percent}%`;
+        progressTrack.setAttribute("aria-valuenow", String(percent));
+
+        if (progress < 1) {
+          requestAnimationFrame(updateProgress);
+          return;
+        }
+
+        progressBar.style.width = "100%";
+        progressValue.textContent = "100%";
+        progressTrack.setAttribute("aria-valuenow", "100");
+        progressLabel.textContent = "Acesso preparado";
+        status.textContent = "Acesso liberado. Clica abaixo para continuar.";
+        accessLink.classList.add("is-visible");
+      }
+
+      requestAnimationFrame(updateProgress);
+    })();
+  </script>
+</body>
+</html>
